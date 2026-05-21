@@ -1,0 +1,466 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Tugas Praktikum',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: const Color(0xFF0F0E17),
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFFFF8906),
+          secondary: Color(0xFFE53170),
+          surface: Color(0xFF2E2F3E),
+        ),
+      ),
+      home: const ProfileCardPage(),
+    );
+  }
+}
+
+// ==========================================
+// TUGAS 1: HALAMAN PROFILE CARD (MODERN GLOW)
+// ==========================================
+class ProfileCardPage extends StatelessWidget {
+  const ProfileCardPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Stack(
+        children: [
+          // Background Dekoratif (Glow Effect menggunakan BoxShadow modern)
+          Positioned(
+            top: -50,
+            right: -50,
+            child: Container(
+              width: 200,
+              height: 200,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFFFF8906).withValues(alpha: 0.25),
+                    blurRadius: 100,
+                    spreadRadius: 50,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: -50,
+            left: -50,
+            child: Container(
+              width: 200,
+              height: 200,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFFE53170).withValues(alpha: 0.25),
+                    blurRadius: 100,
+                    spreadRadius: 50,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // Konten Utama
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 40),
+                  const Text(
+                    "Student Profile",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+                  // Card Utama
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1F1E26),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.3),
+                          blurRadius: 20,
+                          offset: const Offset(0, 10),
+                        )
+                      ],
+                    ),
+                    child: Column(
+                      children: [
+                        // Avatar dengan Border Gradient Ring
+                        Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: LinearGradient(
+                              colors: [Color(0xFFFF8906), Color(0xFFE53170)],
+                            ),
+                          ),
+                          child: const CircleAvatar(
+                            radius: 60,
+                            backgroundColor: Color(0xFF0F0E17),
+                            child: Icon(Icons.person, size: 60, color: Colors.white70),
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        // Nama
+                        const Text(
+                          "Abil Sabilillah",
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        // Jurusan dengan Badge Style
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFF8906).withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            "Sistem Informasi",
+                            style: TextStyle(
+                              color: Color(0xFFFF8906),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        const Divider(color: Colors.white10),
+                        const SizedBox(height: 16),
+                        // Status / Deskripsi
+                        const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.bolt, color: Color(0xFFE53170)),
+                            SizedBox(width: 8),
+                            Text(
+                              "Flutter Developer Beginner",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.white70,
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  // Tombol Navigasi Menuju Kalkulator
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const CalculatorPage()),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      backgroundColor: Colors.transparent,
+                      shadowColor: Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ).copyWith(
+                      elevation: ButtonStyleButton.allOrNull(0),
+                    ),
+                    child: Ink(
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFFFF8906), Color(0xFFE53170)],
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Container(
+                        alignment: Alignment.center,
+                        constraints: const BoxConstraints(minHeight: 56),
+                        child: const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Buka Kalkulator",
+                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                            ),
+                            SizedBox(width: 8),
+                            Icon(Icons.arrow_forward_rounded, color: Colors.white),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ==========================================
+// TUGAS 2: HALAMAN KALKULATOR DENGAN VALIDASI
+// ==========================================
+class CalculatorPage extends StatefulWidget {
+  const CalculatorPage({super.key});
+
+  @override
+  State<CalculatorPage> createState() => _CalculatorPageState();
+}
+
+class _CalculatorPageState extends State<CalculatorPage> {
+  final TextEditingController _num1Controller = TextEditingController();
+  final TextEditingController _num2Controller = TextEditingController();
+  String _result = "0";
+  String _selectedOperator = "";
+
+  void _calculate(String operator) {
+    setState(() {
+      _selectedOperator = operator;
+      
+      // 1. Validasi Input Kosong
+      if (_num1Controller.text.isEmpty || _num2Controller.text.isEmpty) {
+        _result = "Error: Input tidak boleh kosong!";
+        return;
+      }
+
+      double? num1 = double.tryParse(_num1Controller.text);
+      double? num2 = double.tryParse(_num2Controller.text);
+
+      if (num1 == null || num2 == null) {
+        _result = "Error: Input harus angka!";
+        return;
+      }
+
+      // 2. Proses Perhitungan & Validasi Pembagian dengan Nol
+      switch (operator) {
+        case "+":
+          _result = _formatResult(num1 + num2);
+          break;
+        case "-":
+          _result = _formatResult(num1 - num2);
+          break;
+        case "×":
+          _result = _formatResult(num1 * num2);
+          break;
+        case "÷":
+          if (num2 == 0) {
+            _result = "Error: Tidak bisa dibagi 0!";
+          } else {
+            _result = _formatResult(num1 / num2);
+          }
+          break;
+      }
+    });
+  }
+
+  String _formatResult(double val) {
+    if (val % 1 == 0) {
+      return val.toInt().toString();
+    }
+    return val.toStringAsFixed(2);
+  }
+
+  void _clearAll() {
+    setState(() {
+      _num1Controller.clear();
+      _num2Controller.clear();
+      _result = "0";
+      _selectedOperator = "";
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text("Kalkulator Sederhana", style: TextStyle(fontWeight: FontWeight.bold)),
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Screen Hasil Perhitungan (Sudah Diperbaiki)
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1F1E26),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Text(
+                      "HASIL",
+                      style: TextStyle(fontSize: 12, color: Colors.white38, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 10),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      reverse: true,
+                      child: Text(
+                        _result,
+                        style: TextStyle(
+                          fontSize: _result.startsWith("Error") ? 18 : 36,
+                          fontWeight: FontWeight.bold,
+                          color: _result.startsWith("Error") ? const Color(0xFFE53170) : const Color(0xFFFF8906),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              // Input Angka Pertama
+              TextField(
+                controller: _num1Controller,
+                keyboardType: TextInputType.number,
+                style: const TextStyle(color: Colors.white),
+                decoration: InputDecoration(
+                  labelText: "Angka Pertama",
+                  labelStyle: const TextStyle(color: Colors.white60),
+                  filled: true,
+                  fillColor: const Color(0xFF1F1E26),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: const BorderSide(color: Color(0xFFFF8906), width: 2),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Input Angka Kedua
+              TextField(
+                controller: _num2Controller,
+                keyboardType: TextInputType.number,
+                style: const TextStyle(color: Colors.white),
+                decoration: InputDecoration(
+                  labelText: "Angka Kedua",
+                  labelStyle: const TextStyle(color: Colors.white60),
+                  filled: true,
+                  fillColor: const Color(0xFF1F1E26),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: const BorderSide(color: Color(0xFFFF8906), width: 2),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              // Pilih Operasi
+              const Text(
+                "Pilih Operasi",
+                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white60),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildOperatorButton("+"),
+                  _buildOperatorButton("-"),
+                  _buildOperatorButton("×"),
+                  _buildOperatorButton("÷"),
+                ],
+              ),
+              const SizedBox(height: 24),
+
+              // Tombol Reset / Clear
+              OutlinedButton.icon(
+                onPressed: _clearAll,
+                icon: const Icon(Icons.refresh_rounded, color: Colors.white60),
+                label: const Text("Reset Input", style: TextStyle(color: Colors.white60)),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOperatorButton(String op) {
+    bool isSelected = _selectedOperator == op;
+    return InkWell(
+      onTap: () => _calculate(op),
+      borderRadius: BorderRadius.circular(16),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        width: 70,
+        height: 70,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          gradient: isSelected
+              ? const LinearGradient(colors: [Color(0xFFFF8906), Color(0xFFE53170)])
+              : null,
+          color: isSelected ? null : const Color(0xFF1F1E26),
+          border: Border.all(
+            color: isSelected ? Colors.transparent : Colors.white.withValues(alpha: 0.05),
+          ),
+          boxShadow: isSelected
+              ? [BoxShadow(color: const Color(0xFFE53170).withValues(alpha: 0.3), blurRadius: 10, offset: const Offset(0, 5))]
+              : [],
+        ),
+        child: Center(
+          child: Text(
+            op,
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+              color: isSelected ? Colors.white : const Color(0xFFFF8906),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
